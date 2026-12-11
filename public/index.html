@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login / Register -->
+  <section id="auth-view" class="auth-view">
+    <form id="auth-form" class="auth-box">
+      <h1>Notes</h1>
+      <input id="username" type="text" placeholder="Username" autocomplete="username" required />
+      <input id="password" type="password" placeholder="Password (min. 8 characters)" autocomplete="current-password" required />
+      <div class="auth-buttons">
+        <button type="submit" data-mode="login">Log in</button>
+        <button type="submit" data-mode="register" class="secondary">Register</button>
+      </div>
+      <p id="auth-error" class="error"></p>
+    </form>
+  </section>
+
+  <!-- Main app -->
+  <section id="app-view" class="app-view hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span id="current-user"></span>
+        <button id="new-btn" title="New note">+ New</button>
+      </div>
+      <ul id="note-list" class="note-list"></ul>
+      <button id="logout-btn" class="logout">Log out</button>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <span id="status" class="status"></span>
+        <button id="toggle-btn">Edit</button>
+        <button id="save-btn">Save</button>
+        <button id="delete-btn" class="danger">Delete</button>
+      </div>
+
+      <div id="viewer" class="viewer">
+        <p class="empty">Select a note or create a new one.</p>
+      </div>
+
+      <div id="editor" class="editor hidden">
+        <input id="title-input" type="text" placeholder="Title" maxlength="200" />
+        <textarea id="content-input" placeholder="Write your note..."></textarea>
+      </div>
+    </main>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

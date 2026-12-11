@@ -1,0 +1,138 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+  background: #fafafa;
+  height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover { background: #f0f0f0; }
+button.secondary { background: #eee; }
+button.danger { color: #b00020; border-color: #e0b0b8; }
+
+input, textarea {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+}
+
+/* ---------- Auth ---------- */
+.auth-view {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-box {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.auth-box h1 { margin: 0 0 4px; font-size: 1.5rem; text-align: center; }
+.auth-buttons { display: flex; gap: 8px; }
+.auth-buttons button { flex: 1; }
+.error { color: #b00020; min-height: 1em; margin: 0; font-size: 0.9rem; }
+
+/* ---------- App layout ---------- */
+.app-view {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar {
+  width: 260px;
+  min-width: 220px;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+}
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+.note-list li {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note-list li:hover { background: #f5f5f5; }
+.note-list li.active { background: #e8f0fe; font-weight: 600; }
+.note-list li small { display: block; color: #888; font-weight: normal; }
+.logout { margin: 12px; }
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+.status { flex: 1; color: #888; font-size: 0.9rem; }
+
+.viewer, .editor {
+  flex: 1;
+  padding: 24px 32px;
+  overflow-y: auto;
+}
+.viewer h1 { margin-top: 0; }
+.viewer .content { white-space: pre-wrap; line-height: 1.6; }
+.viewer .empty { color: #888; }
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.editor input { font-size: 1.4rem; font-weight: 600; }
+.editor textarea {
+  flex: 1;
+  resize: none;
+  line-height: 1.6;
+  min-height: 300px;
+}
+
+@media (max-width: 700px) {
+  .app-view { flex-direction: column; }
+  .sidebar { width: 100%; max-height: 35vh; }
+}
